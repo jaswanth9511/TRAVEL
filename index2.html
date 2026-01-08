@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Soil Sense</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <h2>Login</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+  <button onclick="demoAccess()">Demo Access</button>
+  <p id="loginError" class="error"></p>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+
+  <!-- NAVIGATION -->
+  <nav>
+    <button onclick="showSection('input')">Input</button>
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('report')">Report</button>
+  </nav>
+
+  <!-- INPUT SECTION -->
+  <div id="input" class="section">
+    <h3>Soil Input</h3>
+    <input id="moisture" placeholder="Moisture">
+    <input id="ph" placeholder="pH">
+    <input id="temp" placeholder="Temperature">
+    <input id="nitrogen" placeholder="Nitrogen">
+    <input id="phosphorus" placeholder="Phosphorus">
+    <input id="potassium" placeholder="Potassium">
+
+    <button onclick="submitSoilData()">Submit</button>
+    <button onclick="resetForm()">Reset</button>
+    <p id="inputError" class="error"></p>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="section hidden">
+    <h3>Dashboard</h3>
+    <p>Moisture: <span id="mVal"></span></p>
+    <p>pH: <span id="phVal"></span></p>
+    <p>Temp: <span id="tVal"></span></p>
+
+    <canvas id="lineChart"></canvas>
+    <canvas id="barChart"></canvas>
+    <canvas id="pieChart"></canvas>
+  </div>
+
+  <!-- REPORT -->
+  <div id="report" class="section hidden">
+    <h3>Report</h3>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Moisture</th>
+          <th>pH</th>
+          <th>Temp</th>
+          <th>N</th>
+          <th>P</th>
+          <th>K</th>
+        </tr>
+      </thead>
+      <tbody id="reportTable"></tbody>
+    </table>
+    <button onclick="downloadReport()">Download Report</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
